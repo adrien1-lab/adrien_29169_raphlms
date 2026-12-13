@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020">
+<defs><style>.bg{fill:#0b1220}.box{fill:#142238;stroke:#6d8bb8;stroke-width:2;rx:14}.head{fill:#21436a}.title{font:700 22px Arial;fill:#f1f6ff}.field{font:16px Arial;fill:#d9e6f8}.note{font:15px Arial;fill:#b4c3d8}.rel{stroke:#67c89a;stroke-width:3;fill:none}.logical{stroke:#f3bd59;stroke-width:3;stroke-dasharray:10 8;fill:none}.label{font:15px Arial;fill:#f3d38a}.small{font:14px Arial;fill:#9fb2cc}</style></defs>
+<rect class="bg" width="1500" height="1020"/>
+<text x="750" y="48" text-anchor="middle" class="title" style="font-size:30px">RAPHLMS — Logical Entity Relationship Diagram</text>
+<text x="750" y="78" text-anchor="middle" class="note">Group D · Niyonkuru Adrien · Student ID 29169 · Schema RAPHLMS_29169</text>
+<!-- staging -->
+<rect class="box" x="65" y="150" width="420" height="280"/><rect class="head" x="65" y="150" width="420" height="48" rx="12"/>
+<text x="275" y="181" text-anchor="middle" class="title">RAPHLMS_STG_SEASON_C2024</text>
+<text x="90" y="230" class="field">ID — source record identifier (view reference)</text>
+<text x="90" y="264" class="field">CROPCATEGORY</text><text x="90" y="298" class="field">HARVEST_QUANTITY</text><text x="90" y="332" class="field">TOTAL_LOSS</text><text x="90" y="366" class="field">STORAGE_LOSS</text>
+<text x="90" y="405" class="small">97 source columns; selected fields shown</text>
+<!-- alerts -->
+<rect class="box" x="1015" y="150" width="420" height="280"/><rect class="head" x="1015" y="150" width="420" height="48" rx="12"/>
+<text x="1225" y="181" text-anchor="middle" class="title">RAPHLMS_ALERTS</text>
+<text x="1040" y="230" class="field">ALERT_ID — NOT NULL</text><text x="1040" y="264" class="field">RECORD_ID — NOT NULL</text><text x="1040" y="298" class="field">CROP_CATEGORY</text><text x="1040" y="332" class="field">ISSUE_DESCRIPTION</text><text x="1040" y="366" class="field">ALERT_DATE · ALERT_STATUS</text>
+<text x="1040" y="405" class="small">8 generated anomaly records</text>
+<path class="logical" d="M485 286 H1015"/><text x="750" y="272" text-anchor="middle" class="label">logical association: STG.ID → ALERTS.RECORD_ID</text>
+<text x="750" y="312" text-anchor="middle" class="small">Relationship inferred from matching record identifiers; FK constraint not verified</text>
+<!-- quality view -->
+<rect class="box" x="65" y="570" width="420" height="190"/><rect class="head" x="65" y="570" width="420" height="48" rx="12"/>
+<text x="275" y="601" text-anchor="middle" class="title">V_RAPHLMS_DATA_QUALITY</text>
+<text x="90" y="650" class="field">ID · CROPCATEGORY</text><text x="90" y="684" class="field">HARVEST_QUANTITY · TOTAL_LOSS</text><text x="90" y="718" class="field">STORAGE_LOSS · ISSUE</text>
+<path class="rel" d="M275 430 V570"/><text x="292" y="505" class="label">derived view</text>
+<!-- audit -->
+<rect class="box" x="1015" y="570" width="420" height="190"/><rect class="head" x="1015" y="570" width="420" height="48" rx="12"/>
+<text x="1225" y="601" text-anchor="middle" class="title">RAPHLMS_AUDIT_LOG</text>
+<text x="1040" y="650" class="field">DATABASE_USER · EVENT_TIMESTAMP</text><text x="1040" y="684" class="field">TABLE_NAME · OPERATION · RESULT</text><text x="1040" y="718" class="field">DETAILS</text>
+<path class="rel" d="M1225 430 V570"/><text x="1243" y="505" class="label">written by audit procedure</text>
+<!-- supporting -->
+<rect class="box" x="65" y="830" width="420" height="135"/><rect class="head" x="65" y="830" width="420" height="45" rx="12"/>
+<text x="275" y="860" text-anchor="middle" class="title">HOLIDAYS</text><text x="90" y="915" class="field">HOLIDAY_DATE (used by restriction function)</text>
+<path class="rel" d="M275 830 V760"/>
+<text x="295" y="800" class="label">restriction check</text>
+<rect class="box" x="540" y="830" width="420" height="135"/><rect class="head" x="540" y="830" width="420" height="45" rx="12"/>
+<text x="750" y="860" text-anchor="middle" class="title">RAPHLMS_TEST_RECORDS</text><text x="565" y="915" class="field">CRUD test table · protected by 4 triggers</text>
+<path class="rel" d="M960 898 H1015 V760"/><text x="985" y="882" text-anchor="middle" class="label">audit events</text>
+<rect class="box" x="1015" y="830" width="420" height="135"/><rect class="head" x="1015" y="830" width="420" height="45" rx="12"/>
+<text x="1225" y="860" text-anchor="middle" class="title">APP_USER</text><text x="1040" y="915" class="field">Application user table · columns not shown</text>
+<text x="750" y="995" text-anchor="middle" class="small">Solid lines: confirmed functional dependency/use · Dashed line: logical association only · Unshown columns/constraints require DESC and constraint inspection</text>
+</svg>
